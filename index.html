@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toitly — Analyse de toiture 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="logo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>Toitly</a>
+    <nav><a href="#features">Fonctionnalités</a><a href="#how">Comment ça marche</a><a href="#stats">Chiffres</a></nav>
+    <button class="btn solid" data-open>Analyser un toit</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="chip">✨ Nouveau · Modélisation 3D automatique</span>
+        <h1>Le toit de n'importe quel bâtiment, <em>en 3D</em>, depuis une adresse.</h1>
+        <p>Surfaces, pentes, orientations, plan annoté et rapport PDF. Sans échelle, sans visite sur place.</p>
+        <form class="search" id="addrForm">
+          <span>📍</span>
+          <input id="addr" placeholder="Entrez une adresse…" autocomplete="street-address" />
+          <button class="btn solid">Analyser</button>
+        </form>
+        <small class="hint">Gratuit pour essayer · Une clé API est demandée à l'étape suivante</small>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 320" fill="none">
+          <ellipse cx="200" cy="270" rx="150" ry="28" fill="#0b2a5b" opacity=".18"/>
+          <g class="float">
+            <path d="M200 170 L330 235 L200 300 L70 235Z" fill="#cfe1ff"/>
+            <path d="M70 235 V170 L200 105 V170Z" fill="#a4c8ff" opacity="0"/>
+            <path d="M70 175 L200 40 L330 175 L200 240Z" fill="#3b8bff"/>
+            <path d="M200 40 L330 175 L200 240Z" fill="#1456c8"/>
+            <path d="M70 175 L200 40 L200 240Z" fill="#6aa8ff"/>
+            <path d="M200 40V240M70 175h260" stroke="#fff" stroke-opacity=".55" stroke-dasharray="5 6"/>
+            <g fill="#fff"><circle cx="200" cy="40" r="6"/><circle cx="70" cy="175" r="6"/><circle cx="330" cy="175" r="6"/><circle cx="200" cy="240" r="6"/></g>
+          </g>
+        </svg>
+        <div class="tag t1">📐 148 m²</div><div class="tag t2">⛰ 32°</div><div class="tag t3">🧭 Sud-Est</div>
+      </div>
+    </section>
+
+    <section id="stats" class="band">
+      <div><b>98 %</b><span>de précision</span></div>
+      <div><b>~12 s</b><span>par analyse</span></div>
+      <div><b>3D</b><span>maquette interactive</span></div>
+      <div><b>PDF</b><span>rapport prêt à envoyer</span></div>
+    </section>
+
+    <section id="features" class="section">
+      <p class="eyebrow">Fonctionnalités</p>
+      <h2>Tout ce qu'il faut pour chiffrer une toiture</h2>
+      <div class="grid">
+        <article class="card"><span>🧊</span><h3>Modèle 3D</h3><p>Une maquette du toit à faire tourner, avec ses pans, arêtes et faîtages.</p></article>
+        <article class="card"><span>📏</span><h3>Mesures précises</h3><p>Surface par pan, pente, orientation et longueurs, calculées depuis l'imagerie.</p></article>
+        <article class="card"><span>🛰</span><h3>Imagerie &amp; LiDAR</h3><p>Vue aérienne et relevé d'altitude pour retrouver la hauteur réelle.</p></article>
+        <article class="card"><span>✏️</span><h3>Annotation</h3><p>Ajuste les contours à la main quand tu veux affiner le résultat.</p></article>
+        <article class="card"><span>📄</span><h3>Rapport PDF</h3><p>Un dossier propre à télécharger ou à envoyer à ton client.</p></article>
+        <article class="card"><span>🔌</span><h3>Intégrable</h3><p>Fonctionne dans n'importe quelle page grâce à l'iframe Birdia.</p></article>
+      </div>
+    </section>
+
+    <section id="how" class="section alt">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2>Trois étapes, zéro installation</h2>
+      <ol class="steps">
+        <li><b>1</b><h3>Tape l'adresse</h3><p>On géocode et on retrouve le bâtiment.</p></li>
+        <li><b>2</b><h3>On analyse</h3><p>Détection des pans, pentes et hauteurs.</p></li>
+        <li><b>3</b><h3>Tu exportes</h3><p>Modèle 3D, mesures, rapport PDF.</p></li>
+      </ol>
+      <button class="btn solid big" data-open>Essayer maintenant</button>
+    </section>
+  </main>
+
+  <footer class="foot">© 2026 Toitly · Propulsé par Birdia roof-analyser</footer>
+
+  <!-- Dialog -->
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <div><h2 id="dlgTitle">Analyse de toiture</h2><p id="status">Connexion</p></div>
+      <div class="dlg-actions">
+        <button class="icon-btn" id="expand" title="Plein écran">⛶</button>
+        <button class="icon-btn close" id="closeDlg" title="Fermer (Échap)">✕</button>
+      </div>
+    </div>
+    <div class="dlg-body">
+      <!-- Étape 1 : clé API -->
+      <form class="gate" id="gate">
+        <div class="lock">🔑</div>
+        <h3>Entre ta clé API</h3>
+        <p>Elle est envoyée uniquement à l'application d'analyse et n'est jamais enregistrée : elle disparaît quand tu fermes la page.</p>
+        <label class="field">
+          <input id="apiKey" type="password" placeholder="Ta clé API Birdia" required autocomplete="off" spellcheck="false" />
+          <button type="button" id="peek" title="Afficher">👁</button>
+        </label>
+        <label class="field"><input id="gateAddr" placeholder="Adresse (facultatif)" /></label>
+        <button class="btn solid big">Lancer l'analyse</button>
+      </form>
+      <!-- Étape 2 : iframe -->
+      <div class="loader hide" id="loader"><div class="spinner"></div><span>Chargement de l'analyseur…</span></div>
+      <iframe id="frame" title="Analyse de toiture" allow="fullscreen; clipboard-write" hidden></iframe>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
